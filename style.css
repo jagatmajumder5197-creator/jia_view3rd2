@@ -1,0 +1,608 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', Arial, sans-serif;
+}
+
+:root {
+  --gold-text: #816d3b;
+  --gold-border: #9e8952;
+  --mint-bg: #dcece5;
+  --mint-light: #e8f3ed;
+  --table-border: #a2bca8;
+  --text-dark: #122117;
+  --text-black: #000000;
+  --royal-blue: #0066ff;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at 50% 50%, #f0f7f2 0%, #d8ebd2 100%);
+  padding: 12px;
+  min-height: 100vh;
+  color: var(--text-dark);
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* ===== POP-IN ANIMATION ===== */
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(15px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop {
+  animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* ===== PORTAL CONTAINER ===== */
+.portal-container {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto 20px;
+  text-align: center;
+  background: #ffffff;
+  padding: 16px;
+  border-radius: 8px;
+  border: 1px solid rgba(158, 137, 82, 0.3);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.portal-logo {
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.portal-container h1 {
+  font-family: 'Algerian', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #0066ff;
+  margin-bottom: 3px;
+  line-height: 1.2;
+}
+
+.portal-container h2 {
+  font-size: 11px;
+  color: var(--text-dark);
+  font-weight: 500;
+  margin-bottom: 2px;
+}
+.portal-container h3 {
+  font-size:14px;
+  letter-spacing: -0.5px;
+  color: #7e22ce;
+  margin-top: -5px;
+}
+
+
+.portal-container select,
+.portal-container button {
+  width: 100%;
+  height: 44px;
+  margin-bottom: 10px;
+  border-radius: 5px;
+  border: 1.5px solid #cc00ff;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: #cc00ff;
+  padding: 0 12px;
+  cursor: pointer;
+  background-color: #f9f0ff;
+}
+
+
+.portal-container button {
+  border: none;
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+  color: #ffffff;
+}
+
+.loader-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.loader {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #e0e0e0;
+  border-top-color: var(--royal-blue);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.error-box {
+  background: #fde8e8;
+  color: #9b1c1c;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== RESULT WRAPPER ===== */
+.result-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.marksheet {
+  position: relative;
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  background-image: url('Images/bg.png');
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  color: var(--text-black);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  line-height: 1.3;
+  border-radius: 4px;
+}
+
+/* HEADER FIX (School Name Doesn't Break) */
+.top-header {
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 4px solid #33ffff;
+}
+
+.header-logo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.marksheet-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.header-center {
+  flex: 1;
+  text-align: center;
+}
+
+.header-center h1 {
+  font-family: 'Algerian', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #990066;
+  letter-spacing: 0.3px;
+  line-height: 1.15;
+  text-transform: uppercase;
+  white-space: normal;
+}
+
+.header-center h2 {
+  font-size: 12px;
+  color: #5b21b6;
+  font-weight: 700;
+  margin: 2px 0;
+}
+
+.header-center h3 {
+  display: inline-block;
+  background: #0066cc;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 14px;
+  border-radius: 2px;
+}
+
+/* FLEX STUDENT & GRADING TABLE FIX */
+.top-info-row {
+  display: flex;
+  gap: 8px;
+  margin: 10px 0;
+  align-items: stretch;
+}
+
+.student-section {
+  flex: 3; /* Give maximum space to student info */
+  min-width: 0;
+}
+
+.student-table,
+.grading-table,
+.result-table,
+.final-summary table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.student-table {
+  height: 100%;
+}
+
+.student-table td {
+  border: 1px solid var(--table-border);
+  font-size: 11px;
+  font-weight: 600;
+  color: #000000;
+  background: #ffffff;
+  padding: 4px 6px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.student-table td.label-cell {
+  width: 32%;
+  background: var(--mint-bg);
+  color: #000000;
+  font-weight: 700;
+  font-size: 10px;
+}
+
+.student-table td:nth-child(2) {
+  color: #0066ff !important;
+  font-weight:700;
+  font-size: 11px;
+}
+
+/* COMPACT GRADING TABLE AT TOP-RIGHT CORNER */
+.grading-section {
+  width: 90px;
+  max-width: 90px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.grading-title {
+  text-align: center;
+  font-size: 6px;
+  font-weight: 600;
+  color: var(--text-dark);
+  background: var(--mint-bg);
+  border: 1px solid var(--table-border);
+  border-bottom: none;
+  padding: 2px 1px;
+  text-transform: uppercase;
+}
+
+.grading-table {
+  height: 100%;
+}
+
+.grading-table th,
+.grading-table td {
+  border: 1px solid var(--table-border);
+  padding: 1px;
+  font-size: 7.5px;
+  text-align: center;
+  font-weight: 500;
+  color: var(--text-black);
+  background: #ffffff;
+}
+
+.grading-table th {
+  background: var(--mint-bg);
+  color: var(--text-dark);
+  font-weight: 700;
+}
+
+.assessment-title {
+  margin: 12px 0 6px 0;
+  text-align: center;
+  font-family: 'Agency FB', serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ff0066;
+}
+
+/* TABLE & PROPORTIONAL COLUMN FIX */
+.table-responsive {
+  width: 100%;
+  margin: 8px 0;
+  display: block;
+}
+
+.result-table {
+  table-layout: fixed;
+}
+
+.result-table th,
+.result-table td {
+  border: 1px solid var(--table-border);
+  padding: 4px 2px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 400; /* Full Marks will be normal text */
+  color: var(--text-black);
+  background: #ffffff;
+  line-height: 1.2;
+}
+
+.result-table th {
+  background: var(--mint-bg);
+  color: #000000;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 4px 1px;
+}
+
+.result-table td:first-child {
+  text-align: left;
+  padding-left: 4px;
+  font-weight: 700;
+  color: #000000;
+  background: #fafafa;
+  white-space: nowrap;
+}
+
+.result-table td.obt-marks,
+.result-table td:nth-child(6),
+.result-table td:nth-child(7),
+.result-table td:nth-child(8), 
+.result-table td:nth-child(9),
+.result-table td:nth-child(10)
+{
+  color: #0066ff !important;
+  font-weight: 700;
+}
+
+
+.result-table th.spacer-col,
+.result-table td.spacer-col {
+  width: 4px;
+  min-width: 4px;
+  max-width: 4px;
+  padding: 0 !important;
+  border-left: 2px solid var(--gold-border);
+  border-right: 1px solid #e8e8e8;
+  background: #f5f5f5;
+}
+
+/* FINAL SUMMARY TABLE */
+.final-summary {
+  margin: 10px 0;
+}
+
+.final-summary th {
+  background: var(--mint-bg);
+  color: #000000;
+  font-weight: 800;
+  font-size: 11px;
+  padding: 6px 4px;
+  border: 1px solid var(--table-border);
+}
+
+.final-summary td {
+  background: #ffffff;
+  color: #0066ff;
+  font-weight: 700;
+  font-size: 11px;
+  padding: 6px 4px;
+  border: 1px solid var(--table-border);
+  text-align: center;
+}
+
+.verified-note {
+  margin: 8px 0;
+  padding: 4px;
+  text-align: center;
+  color: #15803d;
+  font-weight: 600;
+  font-size: 10px;
+}
+
+/* SIGNATURE AREA FIX (NO OVERLAPPING) */
+.signature-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 16px;
+  gap: 6px;
+  width: 100%;
+}
+
+.sign-col {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+  padding: 0 2px;
+}
+
+.sign-img {
+  height: 20px;
+  max-width: 85%;
+  object-fit: contain;
+  margin: 0 auto 2px;
+  display: block;
+}
+
+.sign-label {
+  border-top: 1px solid var(--text-black);
+  padding-top: 2px;
+  font-size: 7.5px;
+  font-weight: 700;
+  color: var(--text-dark);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* SMALLER BRIGHT BLUE ACTION BUTTONS */
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.action-buttons button {
+  padding: 6px 14px;
+  border: 1px solid #0044cc;
+  border-radius: 4px;
+  background: #0066ff;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0, 102, 255, 0.2);
+  transition: all 0.2s ease;
+}
+
+.action-buttons button:hover,
+.action-buttons button:active {
+  background: #0052cc;
+}
+
+/* MOBILE FIT-TO-SCREEN */
+@media (max-width: 768px) {
+  body {
+    padding: 4px;
+  }
+
+  .marksheet {
+    padding: 12px 6px;
+  }
+
+  .header-center h1 {
+    font-size: 15px;
+  }
+
+  .student-table td {
+    font-size: 9px;
+    padding: 2px 3px;
+  }
+
+  .grading-section {
+    width: 80px;
+    max-width: 80px;
+  }
+
+  .grading-table th,
+  .grading-table td {
+    font-size: 6.5px;
+    padding: 0.5px;
+  }
+
+  .result-table th,
+  .result-table td {
+    font-size: 8px !important;
+    padding: 3px 1px !important;
+  }
+
+  .result-table td:first-child {
+    font-size: 7.5px !important;
+  }
+
+  .final-summary th,
+  .final-summary td {
+    font-size: 8px !important;
+    padding: 4px 1px !important;
+  }
+
+  .action-buttons button {
+    padding: 6px 10px;
+    font-size: 10px;
+  }
+}
+
+/* ===== 1st, 2nd TERM + ANNUAL REPORT ===== */
+.term-row { display: flex; gap: 8px; margin: 8px 0; }
+.term-box { flex: 1; min-width: 0; }
+.term-title { text-align: center; font-size: 11px; font-weight: 700; margin: 4px 0; }
+#annualSection table { width: 100%; border-collapse: collapse; }
+#annualSection th, #annualSection td { border: 1px solid var(--table-border); padding: 2px; font-size: 9px; text-align: center; background: #ffffff; }
+#annualSection th { background: var(--mint-bg); font-weight: 700; }
+.term-box td:first-child { text-align: left !important; font-weight: 700; }
+.annual-table td { color: #0066ff; font-weight: 700; }
+.term-note { text-align: center; font-size: 9px; color: #9b1c1c; margin-top: 3px; }
+@media (max-width: 768px) {
+  #annualSection th, #annualSection td { font-size: 7px; padding: 2px 1px; }
+}
+
+/* ===== PRINT / PDF ===== */
+.marksheet.exporting { box-shadow: none; border-radius: 0; margin: 0; overflow: hidden; }
+.exporting .action-buttons { display: none; }
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  html, body { height: auto; min-height: 0; padding: 0; background: none; }
+  .portal-container, .action-buttons { display: none !important; }
+  .result-wrapper { margin: 0; display: block; }
+  .marksheet { box-shadow: none; break-inside: avoid; }
+}
+
+/* ===== term headings, signature label ===== */
+.term-title { font-family: 'Agency FB', 'Saira Extra Condensed', sans-serif; font-size: 15px; color: #00695c; }
+.signatures b, .signatures span, .signature-box span { white-space: normal; overflow: visible; }
+.sign-label  { white-space: normal; overflow: visible; }
+
+/* ===== clear view for students and guardians ===== */
+#marksheet.marksheet { border: 4px solid #0a1f6b !important; }
+#marksheet .grading-section { display: none !important; }
+#marksheet .student-section { width: 100% !important; flex: 1 !important; }
+
+#marksheet .term-title { background: #a3003f; color: #ffffff; border-radius: 4px; padding: 3px 2px; margin: 6px 0 4px;
+  font-family: Poppins, Arial, sans-serif; font-size: 13px; font-weight: 800; }
+#marksheet .term-row .term-title { font-size: 10.5px; }
+#marksheet .term-title sup { font-size: 75%; line-height: 0; }
+
+/* numbers: bigger and bold */
+#marksheet .result-table td, #marksheet .final-summary td, #marksheet #annualSection td { font-size: 11px !important; font-weight: 700 !important; padding: 3px 1px !important; }
+#marksheet .result-table td:first-child, #marksheet .term-box td:first-child { font-size: 8.5px !important; }
+/* obtained marks in all three terms: bold blue */
+#marksheet .result-table tbody td:nth-child(n+6), #marksheet .term-box td:nth-child(n+2) { color: #0038c7 !important; font-weight: 800 !important; }
+#marksheet .result-table tbody td:nth-child(n+6):nth-child(-n+8), #marksheet .term-box td:nth-child(n+2) { font-size: 12px !important; }
+#marksheet .annual-table td { font-size: 10px !important; }
+#marksheet .result-table th:first-child { width: 22% !important; }
+#marksheet .result-table td:first-child { font-size: 7.5px !important; }
+#marksheet #annualSection .term-box td:first-child { font-size: 8px !important; }
+#marksheet #annualSection .annual-table td { font-size: 8.5px !important; padding: 3px 0 !important; letter-spacing: -0.2px; }
+#marksheet #annualSection .annual-table th { padding: 2px 0; font-size: 7px; }
+
+/* compact student details: two rows */
+#marksheet .student-table td { padding: 2px 4px !important; font-size: 9.5px !important; line-height: 1.3; }
+#marksheet .student-table .label-cell { width: 13% !important; white-space: nowrap; }
+#marksheet .student-table .value-cell { width: auto !important; font-weight: 800; }
+
+/* ===== annual report: four separate blocks ===== */
+#marksheet .annual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#marksheet #annualSection .annual-card { border: 2px solid var(--c); }
+#marksheet #annualSection .annual-card th { border: 1px solid var(--c); font-size: 8.5px; padding: 2px; }
+#marksheet #annualSection .annual-card tr:first-child th { background: var(--c); color: #fff; font-size: 11px; font-weight: 800; }
+#marksheet #annualSection .annual-card td { border: 1px solid var(--c); font-size: 12.5px !important; font-weight: 800 !important; color: #0038c7; padding: 4px 1px !important; }
+#marksheet .card0 { --c: #0b57a4; }
+#marksheet .card1 { --c: #8a4b00; }
+#marksheet .card2 { --c: #5b1fa8; }
+#marksheet .card3 { --c: #0a1f6b; }
